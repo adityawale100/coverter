@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Universal Converter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Universal Number Converter
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Convert Values</h2>
+
+        <select id="conversionType">
+            <option value="dec-bin">Decimal → Binary</option>
+            <option value="bin-dec">Binary → Decimal</option>
+            <option value="hex-dec">Hex → Decimal</option>
+            <option value="dec-hex">Decimal → Hex</option>
+        </select>
+
+        <input type="text" id="inputValue" placeholder="Enter value">
+
+        <button class="btn" onclick="convert()">Convert</button>
+
+        <div class="result" id="result"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Converter Website | Made for Learning
+</footer>
+
+<script>
+function convert() {
+    let type = document.getElementById("conversionType").value;
+    let input = document.getElementById("inputValue").value;
+    let result = "";
+
+    if (input === "") {
+        result = "Please enter a value!";
+    } else {
+        switch(type) {
+
+            case "dec-bin":
+                result = parseInt(input, 10).toString(2);
+                break;
+
+            case "bin-dec":
+                result = parseInt(input, 2).toString(10);
+                break;
+
+            case "hex-dec":
+                result = parseInt(input, 16).toString(10);
+                break;
+
+            case "dec-hex":
+                result = parseInt(input, 10).toString(16).toUpperCase();
+                break;
+
+            default:
+                result = "Invalid conversion";
+        }
+    }
+
+    document.getElementById("result").innerText = "Result: " + result;
+}
+</script>
+
+</body>
+</html>
